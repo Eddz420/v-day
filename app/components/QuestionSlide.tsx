@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import { Heart } from "lucide-react";
+import { useSound } from "@/hooks/use-sound";
 
 interface QuestionSlideProps {
   questionText: string;
@@ -11,6 +12,7 @@ interface QuestionSlideProps {
 }
 
 export default function QuestionSlide({ questionText, buttonText, onYesClick }: QuestionSlideProps) {
+  const playSound = useSound("/Duck_Quack_-_Sound_Effect_(HD).mp3");
   const [displayedText, setDisplayedText] = useState("");
   const [showButton, setShowButton] = useState(false);
   const [particles, setParticles] = useState<{ id: number; x: number; y: number; delay: number }[]>([]);
@@ -177,7 +179,10 @@ export default function QuestionSlide({ questionText, buttonText, onYesClick }: 
                 rotate: [0, 2],
               }}
               whileTap={{ scale: 0.85 }}
-              onClick={onYesClick}
+              onClick={() => {
+                playSound();
+                onYesClick();
+              }}
               className="relative group cursor-pointer z-20"
             >
             <motion.div
